@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Федоров Арсений Станиславович">
+  <meta name="keywords" content="HTML, CSS, JavaScript, DOM, лабораторная работа">
+  <meta name="description" content="Лабораторная работа №6: работа с DOM деревом документа">
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <title>Мой первый простой сайт</title>
+  <base href="./">
+  <link rel="stylesheet" type="text/css" href="styles/style.css">
+</head>
+<body>
+
+<div id="main">
+  <div id="header">
+    <h1><a href="index.html">Мой первый простой сайт</a></h1>
+  </div>
+
+  <div id="content">
+    <div id="left">
+      <h2>Навигация</h2>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="dom.html">Работа с DOM</a></li>
+        <li><a href="spoyler.html">Спойлер</a></li>
+        <li><a href="table.html">Таблица</a></li>
+      </ul>
+
+      <h2>Ссылки</h2>
+      <ul>
+        <li><a href="https://yandex.ru" target="_blank">Яндекс</a></li>
+        <li><a href="https://google.com" target="_blank">Google</a></li>
+      </ul>
+
+      <h2>Вход</h2>
+      <form action="index.html" method="post">
+        Пользователь:
+        <div align="right"><input name="login" type="text"></div>
+        Пароль:
+        <div align="right"><input name="pwd" type="password"></div>
+        <div align="right"><input name="ok" type="submit" value="Войти"></div>
+      </form>
+    </div>
+
+    <div id="right">
+      <h2>Работа с DOM деревом документа</h2>
+      <p><b>Студент:</b> Федоров Арсений Станиславович</p>
+
+      <h3>История JavaScript</h3>
+      <p>В 1992 году компания Nombas начала разработку встраиваемого скриптового языка Cmm (Си-минус-минус), который, по замыслу разработчиков, должен был стать достаточно мощным, чтобы заменить макросы. Главным отличием от Си была работа с памятью.</p>
+
+      <p>В новом языке всё управление памятью осуществлялось автоматически: не было необходимости создавать буферы, объявлять переменные, осуществлять преобразование типов. Cmm был переименован в ScriptEase, поскольку исходное название звучало слишком негативно, а упоминание в нём Си "отпугивало" людей.</p>
+
+      <p>Менеджмент разработки браузера Netscape был убеждён, что браузер должен поддерживать язык программирования, встраиваемый в <span>HTML</span>-код страницы. Так началась история JavaScript.</p>
+
+      <p>Несмотря на схожий с Си синтаксис, JavaScript имеет коренные отличия:</p>
+
+      <ul>
+        <li>объекты, с возможностью интроспекции</li>
+        <li>функции как объекты первого класса</li>
+        <li>автоматическое приведение типов</li>
+        <li>автоматическая сборка мусора</li>
+        <li>анонимные функции</li>
+      </ul>
+
+      <p>Объектная модель документа — интерфейс программирования приложений для <span>HTML</span> и XML-документов. Согласно DOM, документ может быть представлен в виде дерева объектов, что позволяет:</p>
+
+      <ul>
+        <li>генерация и добавление узлов</li>
+        <li>получение узлов</li>
+        <li>изменение узлов</li>
+        <li>изменение связей между узлами</li>
+        <li>удаление узлов</li>
+      </ul>
+
+      <h3>Выберите операцию:</h3>
+      <p>
+        <input type="radio" name="R1" checked> 1. Окрасить нечетные абзацы серым<br>
+        <input type="radio" name="R1"> 2. Первые строки списков - 28px<br>
+        <input type="radio" name="R1"> 3. Нечетные элементы списков в красную рамку<br>
+        <input type="radio" name="R1"> 4. Заменить текст в span
+      </p>
+      <p><input type="button" value="Выполнить" onclick="format()"></p>
+
+      <h3>Добавление элемента в список</h3>
+      <p><input type="button" value="Добавить пункт в последний список" onclick="append()"></p>
+    </div>
+
+    <div style="clear: both;"></div>
+    <div id="footer">&copy; Федоров Арсений Станиславович</div>
+  </div>
+</div>
+
+<script>
+  var win;
+
+  function format() {
+    var opt = document.getElementsByName('R1');
+    var key = 0;
+    for (var i = 0; i < opt.length; i++) {
+      if (opt[i].checked) { key = i; break; }
+    }
+
+    switch (key) {
+      case 0:
+        var p = document.getElementsByTagName('p');
+        for (var i = 0; i < p.length; i++) {
+          if (i % 2 == 0) p[i].style.backgroundColor = 'gray';
+        }
+        break;
+      case 1:
+        var ul = document.getElementsByTagName('ul');
+        for (var i = 0; i < ul.length; i++) {
+          if (ul[i].children[0]) ul[i].children[0].style.fontSize = '28px';
+        }
+        break;
+      case 2:
+        var ul = document.getElementsByTagName('ul');
+        for (var i = 0; i < ul.length; i++) {
+          var li = ul[i].getElementsByTagName('li');
+          for (var j = 0; j < li.length; j++) {
+            if (j % 2 == 0) li[j].style.border = 'solid 1px red';
+          }
+        }
+        break;
+      case 3:
+        var span = document.getElementsByTagName('span');
+        var text = prompt('Введите текст:');
+        if (text != null && text != '') {
+          for (var i = 0; i < span.length; i++) {
+            span[i].innerHTML = text;
+            span[i].style.color = 'blue';
+          }
+        }
+        break;
+    }
+  }
+
+  function append() {
+    var ul = document.getElementsByTagName('ul');
+    var lastUl = ul[ul.length - 1];
+    var text = prompt('Введите текст для нового пункта:');
+    if (text != '' && text != null) {
+      var li = document.createElement('li');
+      li.innerHTML = text;
+      lastUl.appendChild(li);
+    }
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Федоров Арсений Станиславович">
+  <meta name="keywords" content="HTML, CSS, JavaScript, спойлер, лабораторная работа">
+  <meta name="description" content="Лабораторная работа №6: страница со спойлером">
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <title>Мой первый простой сайт</title>
+  <base href="./">
+  <link rel="stylesheet" type="text/css" href="styles/style.css">
+  <style>
+    #wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    #spoyler {
+      font: 10px Verdana, Geneva, sans-serif;
+      background: #999;
+      padding: 10px;
+      border: 1px solid #000;
+      margin: 10px 0;
+      display: none;
+    }
+    .spoiler-btn {
+      font-size: 16px;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+<div id="main">
+  <div id="header">
+    <h1><a href="index.html">Мой первый простой сайт</a></h1>
+  </div>
+
+  <div id="content">
+    <div id="left">
+      <h2>Навигация</h2>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="dom.html">Работа с DOM</a></li>
+        <li><a href="spoyler.html">Спойлер</a></li>
+        <li><a href="table.html">Таблица</a></li>
+      </ul>
+
+      <h2>Ссылки</h2>
+      <ul>
+        <li><a href="https://yandex.ru" target="_blank">Яндекс</a></li>
+        <li><a href="https://google.com" target="_blank">Google</a></li>
+      </ul>
+
+      <h2>Вход</h2>
+      <form action="index.html" method="post">
+        Пользователь:
+        <div align="right"><input name="login" type="text"></div>
+        Пароль:
+        <div align="right"><input name="pwd" type="password"></div>
+        <div align="right"><input name="ok" type="submit" value="Войти"></div>
+      </form>
+    </div>
+
+    <div id="right">
+      <h2>Страница со спойлером</h2>
+      <p><b>Студент:</b> Федоров Арсений Станиславович</p>
+
+      <div id="wrapper">
+        <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu.</p>
+
+        <button class="spoiler-btn" id="b1" onclick="spoyler()">+</button>
+
+        <div id="spoyler">
+          <strong>Скрытый текст:</strong><br>
+          Душа моя озарена неземной радостью, как эти чудесные весенние утра, которыми я наслаждаюсь от всего сердца.
+        </div>
+
+        <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem.</p>
+      </div>
+    </div>
+
+    <div style="clear: both;"></div>
+    <div id="footer">&copy; Федоров Арсений Станиславович</div>
+  </div>
+</div>
+
+<script>
+  function spoyler() {
+    var button = document.getElementById('b1');
+    var split = document.getElementById('spoyler');
+    if (button.innerHTML == '+') {
+      split.style.display = 'block';
+      button.innerHTML = '-';
+    } else {
+      split.style.display = 'none';
+      button.innerHTML = '+';
+    }
+  }
+</script>
+
+</body>
+</html>

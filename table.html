@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Федоров Арсений Станиславович">
+  <meta name="keywords" content="HTML, CSS, JavaScript, таблица, сумма, лабораторная работа">
+  <meta name="description" content="Лабораторная работа №6: таблица с числовыми данными">
+  <title>Мой первый простой сайт</title>
+  <link rel="stylesheet" type="text/css" href="styles/style.css">
+</head>
+<body>
+
+<div id="main">
+  <div id="header">
+    <h1><a href="index.html">Мой первый простой сайт</a></h1>
+  </div>
+
+  <div id="content">
+    <div id="left">
+      <h2>Навигация</h2>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="dom.html">Работа с DOM</a></li>
+        <li><a href="spoyler.html">Спойлер</a></li>
+        <li><a href="table.html">Таблица</a></li>
+      </ul>
+
+      <h2>Ссылки</h2>
+      <ul>
+        <li><a href="https://yandex.ru" target="_blank">Яндекс</a></li>
+        <li><a href="https://google.com" target="_blank">Google</a></li>
+      </ul>
+
+      <h2>Вход</h2>
+      <form action="index.html" method="post">
+        Пользователь:
+        <div align="right"><input name="login" type="text"></div>
+        Пароль:
+        <div align="right"><input name="pwd" type="password"></div>
+        <div align="right"><input name="ok" type="submit" value="Войти"></div>
+      </form>
+    </div>
+
+    <div id="right">
+      <h2>Таблица с числовыми данными</h2>
+      <p><b>Студент:</b> Федоров Арсений Станиславович</p>
+
+      <table id="tbl1" border="1">
+      <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>Сумма</td></tr>
+        <tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>Сумма</td></tr>
+        <tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>Сумма</td></tr>
+        <tr><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>Сумма</td></tr>
+        <tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>Сумма</td></tr>
+        <tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>Сумма</td></tr>
+        <tr><td>31</td><td>32</td><td>33</td><td>34</td><td>35</td><td>Сумма</td></tr>
+        <tr><td>36</td><td>37</td><td>38</td><td>39</td><td>40</td><td>Сумма</td></tr>
+      </table>
+
+      <p><input type="button" value="Подсчитать суммы" onclick="cols()"></p>
+    </div>
+
+    <div style="clear: both;"></div>
+    <div id="footer">&copy; Федоров Арсений Станиславович</div>
+  </div>
+</div>
+
+<script>
+function cols() {
+  var tbl = document.getElementById('tbl1');
+  var rows = tbl.getElementsByTagName('tr');
+
+  for (var i = 0; i < rows.length; i++) {
+    var cells = rows[i].getElementsByTagName('td');
+    var sum = 0;
+
+    for (var j = 0; j < cells.length - 1; j++) {
+      sum += parseInt(cells[j].innerHTML);
+    }
+
+    cells[cells.length - 1].innerHTML = sum;
+
+    rows[i].style.backgroundColor = (sum % 2 === 0) ? 'lightgray' : 'lightblue';
+  }
+}
+</script>
+
+</body>
+</html>

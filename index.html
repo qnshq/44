@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Федоров Арсений Станиславович">
+  <meta name="keywords" content="HTML, CSS, JavaScript, DOM, лабораторная работа">
+  <meta name="description" content="Лабораторная работа №6: работа с DOM деревом документа">
+  <title>Мой первый простой сайт</title>
+  <link rel="stylesheet" type="text/css" href="styles/style.css">
+</head>
+<body>
+
+<div id="main">
+  <div id="header">
+    <h1><a href="index.html">Мой первый простой сайт</a></h1>
+  </div>
+
+  <div id="content">
+    <div id="left">
+      <h2>Навигация</h2>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="dom.html">Работа с DOM</a></li>
+        <li><a href="spoyler.html">Спойлер</a></li>
+        <li><a href="table.html">Таблица</a></li>
+      </ul>
+
+      <h2>Ссылки</h2>
+      <ul>
+        <li><a href="https://yandex.ru" target="_blank">Яндекс</a></li>
+        <li><a href="https://google.com" target="_blank">Google</a></li>
+      </ul>
+
+      <h2>Вход</h2>
+      <form action="index.html" method="post">
+        Пользователь:
+        <div align="right"><input name="login" type="text"></div>
+        Пароль:
+        <div align="right"><input name="pwd" type="password"></div>
+        <div align="right"><input name="ok" type="submit" value="Войти"></div>
+      </form>
+    </div>
+
+    <div id="right">
+      <h3>Текущий цвет - красный</h3>
+      <select name="D1" onchange="colors()">
+        <option value="#FFAAA4" selected>красный</option>
+        <option value="#82FFA2">зеленый</option>
+        <option value="#91C8FF">голубой</option>
+        <option value="#FFFF99">желтый</option>
+      </select>
+
+      <h2>Главная страница</h2>
+      <p><b>Лабораторная работа №6</b></p>
+      <p>Тема: "Работа с DOM деревом документа в JavaScript"</p>
+      <p><b>Студент:</b> Федоров Арсений Станиславович</p>
+      <p><b>Группа:</b> ИВТ-25</p>
+    </div>
+
+    <div style="clear: both;"></div>
+    <div id="footer">&copy; Федоров Арсений Станиславович</div>
+  </div>
+</div>
+
+<script>
+  function colors() {
+    var color = document.getElementsByName('D1')[0];
+    document.body.style.backgroundColor = color.value;
+    var opt = document.getElementsByTagName('option');
+    var text = opt[color.selectedIndex].innerHTML;
+    var h3 = document.getElementsByTagName('h3')[0];
+    h3.innerHTML = 'Текущий цвет - ' + text;
+  }
+</script>
+
+</body>
+</html>
